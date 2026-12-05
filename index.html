@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebAIMCP — Browser Agent Template</title>
+    <meta
+      name="description"
+      content="Browser-only AI agent template with an in-tab MCP server and the Microsoft Learn remote MCP."
+    />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">WebAIMCP</span>
+        <span class="brand-tag">template</span>
+      </div>
+
+      <div class="provider">
+        <label class="field">
+          <span>Provider</span>
+          <select id="providerSelect">
+            <option value="mock">Mock (regelbasiert)</option>
+            <option value="webllm">WebLLM (WebGPU)</option>
+            <option value="chrome">Chrome Prompt API</option>
+          </select>
+        </label>
+
+        <label class="field model-field">
+          <span>Modell</span>
+          <input id="modelInput" list="modelOptions" value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" spellcheck="false" />
+          <datalist id="modelOptions">
+            <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC"></option>
+            <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC"></option>
+            <option value="Llama-3.2-1B-Instruct-q4f32_1-MLC"></option>
+            <option value="Llama-3.2-3B-Instruct-q4f32_1-MLC"></option>
+          </datalist>
+        </label>
+
+        <button id="loadButton" class="button">Laden</button>
+        <span id="modelStatus" class="status" data-state="idle">Mock bereit</span>
+      </div>
+    </header>
+
+    <div id="mcpStatus" class="mcp-status" aria-live="polite"></div>
+
+    <main class="workspace">
+      <section class="panel chat-panel" aria-label="Agent">
+        <div class="panel-head">
+          <div>
+            <h1>Agent</h1>
+            <p class="panel-sub">Ein schlankes Modell, das Daten über MCP-Tools liest und schreibt.</p>
+          </div>
+          <button id="resetChat" class="button ghost" type="button">Reset</button>
+          <button id="demoButton" class="button ghost" type="button" title="Spielt ein Skript durch den Agenten">Demo</button>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="empty">
+            <p class="empty-title">Bereit.</p>
+            <p>
+              Probiere <code>Erstelle eine Karte: WebMCP testen</code> oder
+              <code>Suche nach MCP Streamable HTTP</code>.
+            </p>
+          </div>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <textarea
+            id="chatInput"
+            rows="2"
+            placeholder="Aufgabe an den Agenten …"
+            spellcheck="false"
+          ></textarea>
+          <button id="sendButton" class="button primary" type="submit">Senden</button>
+        </form>
+
+        <details class="toolbox">
+          <summary>MCP-Tool-Katalog <span id="toolCount" class="count">0</span></summary>
+          <div id="toolList" class="tool-list"></div>
+        </details>
+      </section>
+
+      <section class="panel artifact-panel" aria-label="Research Board">
+        <div class="panel-head">
+          <div>
+            <h2>Research Board</h2>
+            <p class="panel-sub">Die Logik liegt im MCP-Server. Die UI rendert nur Zustand.</p>
+          </div>
+          <button id="clearBoard" class="button ghost danger" type="button">Leeren</button>
+        </div>
+
+        <div id="boardCounts" class="board-counts"></div>
+        <div id="board" class="board"></div>
+
+        <form id="cardForm" class="card-form">
+          <input id="cardTitle" type="text" placeholder="Neue Karte …" maxlength="80" />
+          <select id="cardColumn">
+            <option value="backlog">backlog</option>
+            <option value="doing">doing</option>
+            <option value="done">done</option>
+          </select>
+          <button class="button" type="submit">Anlegen</button>
+        </form>
+      </section>
+    </main>
+
+    <details class="traffic-panel">
+      <summary>
+        MCP Traffic
+        <span class="hint">JSON-RPC 2.0 · lokal + Microsoft Learn</span>
+        <button id="clearLog" class="button ghost small" type="button">Leeren</button>
+      </summary>
+      <pre id="log" class="log"></pre>
+    </details>
+
+    <dialog id="confirmDialog" class="dialog">
+      <form method="dialog">
+        <h2 id="confirmTitle">Bestätigung</h2>
+        <p id="confirmText" class="dialog-text"></p>
+        <pre id="confirmArgs" class="dialog-args"></pre>
+        <div class="dialog-actions">
+          <button id="confirmCancel" class="button ghost" value="cancel">Abbrechen</button>
+          <button id="confirmOk" class="button danger" value="ok">Ausführen</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

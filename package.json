@@ -1,0 +1,32 @@
+{
+  "name": "webaimcp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser-only AI agent template with in-tab and remote MCP tools",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "demo": "tsx scripts/demo.ts",
+    "demo:live": "tsx scripts/demo.ts --live",
+    "mcp:stdio": "tsx scripts/mcp-stdio.ts",
+    "mcp:probe": "tsx scripts/probe-learn.ts"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.89",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
